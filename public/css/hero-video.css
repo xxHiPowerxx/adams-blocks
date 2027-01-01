@@ -1,0 +1,273 @@
+/**
+ * Adams Hero Video — Frontend Styles
+ *
+ * Units: em throughout (1em = 16px in body context per site convention).
+ * Controls hiding: extra height + negative margin-top pushes the YouTube
+ * branding strip below the visible edge, matching the xten-sections approach.
+ *
+ * @package AdamsBlocks
+ * @since   1.0.0
+ */
+
+.adams-hero-video {
+	position: relative;
+	overflow: hidden;
+	/* Dark fallback color while image/video loads */
+	background-color: #1a1a2e;
+
+	/* ── Fallback image ── */
+	.adams-hero-video__fallback {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		z-index: 0;
+	}
+
+	/* ── Video wrapper ──
+	   Always visible so the fallback image shows as a poster. Only the iframe
+	   fades in: JS sets data-loaded="true" on iframe load.
+	*/
+	.adams-hero-video__video-wrap {
+		position: absolute !important; /* HU-manity sets position:relative inline on parent of blocked iframes */
+		inset: 0;
+		z-index: 1;
+		overflow: hidden;
+	}
+
+	/* ── YouTube iframe ──
+	   CSS-only full coverage:
+	   • min-width  = cover when container is taller than 16:9
+	   • min-height = cover when container is wider than 16:9
+	   Extra height + negative margin hides YouTube controls/branding strip.
+	   (Pattern adapted from xten-sections: 110px = 6.875em, 55px = 3.4375em)
+	*/
+	.adams-hero-video__iframe {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		/* Default fills container */
+		width: 100%;
+		height: 100%;
+		/* Ensure 16:9 coverage in both axis */
+		min-width: calc(100vh * 16 / 9);
+		min-height: calc(100vw * 9 / 16);
+		/* Push controls below visible edge */
+		height: calc(100% + 6.875em);
+		margin-top: -3.4375em;
+		border: 0;
+		pointer-events: none;
+		height: 100%;
+		/* Fades in once loaded (see data-loaded below). */
+		opacity: 0;
+		transition: opacity 0.8s ease;
+	}
+
+	.adams-hero-video__video-wrap[data-loaded="true"] .adams-hero-video__iframe {
+		opacity: 1;
+	}
+
+	/* ── Color overlay ── */
+	.adams-hero-video__overlay {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	/* ── InnerBlocks content ── */
+	.adams-hero-video__content {
+		position: relative;
+		z-index: 3;
+		width: 100%;
+	}
+}
+
+/* ── Play / pause control (WCAG 2.2.2) ──────────────────────────────────────
+   Top right of the block. On mobile the video sits at the top of the block, so
+   the same corner lands on the video.
+   No fill: a white icon and ring with a soft dark shadow, so it reads over
+   light and dark frames. It fades to a low (never zero) opacity after a few
+   idle seconds while the video plays (JS sets data-video-controls="idle") and
+   is fully visible whenever it is paused, hovered, focused or in use.
+*/
+.adams-hero-video {
+	.adams-hero-video__toggle {
+		position: absolute;
+		top: 0.75em;
+		right: 0.75em;
+		z-index: 4;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 2.75em;
+		height: 2.75em;
+		margin: 0;
+		padding: 0;
+		border: 0.125em solid #fff;
+		border-radius: 50%;
+		background: transparent;
+		color: #fff;
+		font-size: 1em;
+		line-height: 1;
+		cursor: pointer;
+		appearance: none;
+		box-shadow: none;
+		text-shadow: none;
+		opacity: 1;
+		transition: opacity 0.6s ease;
+		/* Soft dark shadow on icon and ring together. */
+		filter: drop-shadow(0 0 0.25em rgba(0, 0, 0, 0.85)) drop-shadow(0 0.0625em 0.0625em rgba(0, 0, 0, 0.6));
+
+		&[hidden] {
+			display: none;
+		}
+
+		&:hover,
+		&:focus {
+			background: transparent;
+			color: #fff;
+		}
+
+		/* White ring with a dark halo: visible on light and dark backgrounds. */
+		&:focus-visible {
+			outline: 0.1875em solid #fff;
+			outline-offset: 0.125em;
+			box-shadow: 0 0 0 0.375em #000;
+		}
+	}
+
+	.adams-hero-video__icon {
+		display: block;
+		width: 1.25em;
+		height: 1.25em;
+		pointer-events: none;
+	}
+
+	/* Playing (or not yet known): show "pause". Paused: show "play". */
+	.adams-hero-video__icon-play {
+		display: none;
+	}
+
+	&[data-video-state="paused"] {
+		.adams-hero-video__icon-pause {
+			display: none;
+		}
+
+		.adams-hero-video__icon-play {
+			display: block;
+		}
+	}
+
+	/* Idle: barely visible, never invisible. */
+	&[data-video-controls="idle"] .adams-hero-video__toggle {
+		opacity: 0.25;
+	}
+
+	/* Always fully visible when paused, hovered or focused (kept after the idle
+	   rule so it wins at equal specificity). */
+	&[data-video-state="paused"] .adams-hero-video__toggle,
+	.adams-hero-video__toggle:hover,
+	.adams-hero-video__toggle:focus,
+	.adams-hero-video__toggle:focus-visible {
+		opacity: 1;
+	}
+}
+
+/* ── Mobile layout (≤ 48em / 768px) ─────────────────────────────────────────
+   Pull the video out of absolute/background mode and display it inline at
+   16:9 above the content. The fallback image acts as a poster underneath
+   until the iframe loads, then fades out as the video fades in.
+*/
+@media (max-width: 48em) {
+	.adams-hero-video {
+		flex-direction: column;
+		min-height: auto !important;
+
+		/* ── 16:9 container holds both fallback + video ── */
+		.adams-hero-video__fallback,
+		.adams-hero-video__video-wrap {
+			position: relative !important;
+			inset: auto;
+			width: 100%;
+		}
+
+		.adams-hero-video__video-wrap {
+			aspect-ratio: 16 / 9;
+			/* aspect-ratio: 2.39 / 1; */
+			overflow: hidden;
+			z-index: 1;
+			.adams-hero-video__iframe {
+				/* Start transparent so fallback shows as poster, fade in on load */
+				opacity: 0;
+				transition: opacity 0.6s ease;
+			}
+
+			&[data-loaded="true"] {
+				.adams-hero-video__iframe{
+					opacity: 1;
+				}
+			}
+		}
+
+		.adams-hero-video__fallback {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+		}
+
+		/* Reset all background-video sizing tricks */
+		.adams-hero-video__iframe {
+			position: absolute;
+			transform: none;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			min-width: 100%;
+			min-height: 100%;
+			margin-top: 0;
+			aspect-ratio: 16 / 9;
+			height: auto;
+			width: auto;
+		}
+
+		.adams-hero-video__overlay {
+			display: none;
+		}
+
+		.adams-hero-video__content {
+			padding: 1.5em;
+		}
+	}
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────
+   No fade, and the video stays hidden (fallback image or dark background shows
+   instead) until the visitor chooses to play. JS sets data-video-allowed="true"
+   when playing is allowed; without JS the video stays hidden.
+*/
+@media (prefers-reduced-motion: reduce) {
+	.adams-hero-video {
+		.adams-hero-video__video-wrap {
+			.adams-hero-video__iframe,
+			&[data-loaded="true"] .adams-hero-video__iframe {
+				transition: none;
+			}
+		}
+
+		&:not([data-video-allowed="true"]) .adams-hero-video__video-wrap .adams-hero-video__iframe[class] {
+			opacity: 0;
+			visibility: hidden;
+		}
+
+		.adams-hero-video__toggle {
+			transition: none;
+		}
+	}
+}

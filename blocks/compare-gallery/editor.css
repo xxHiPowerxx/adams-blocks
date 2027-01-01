@@ -1,0 +1,10 @@
+/* Compare gallery in the block editor canvas. */
+.cg-editor-heading { margin: 0 0 1rem; }
+.cg-editor-list > .block-editor-inner-blocks > .block-editor-block-list__layout { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.cg-editor-item { border: 1px dashed var(--control-border, #8a8a8a); padding: 0.5rem; }
+.cg-editor-item img { display: block; width: 100%; height: auto; }
+.cg-editor-item .cg-editor-empty { display: grid; place-items: center; min-height: 6rem; color: var(--ink-muted, #595959); font-size: 0.8125rem; text-align: center; }
+.cg-editor-item .cg-editor-badge { display: inline-block; margin: 0.25rem 0; padding: 0.125rem 0.5rem; background: var(--gold, #d4a72c); color: var(--on-gold, #333); font-size: 0.75rem; text-transform: uppercase; }
+.cg-editor-title { margin: 0.25rem 0 0; font-size: 0.9375rem; }
+.cg-editor-field { margin: 0 0 1rem; }
+.cg-editor-field img { display: block; max-width: 100%; height: auto; margin: 0.25rem 0; }

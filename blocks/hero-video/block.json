@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "adams/hero-video",
+	"version": "1.1.0",
+	"title": "Hero Video",
+	"category": "media",
+	"icon": "format-video",
+	"description": "Full-width hero section with a YouTube video background, fallback image, overlay, and editable inner content.",
+	"textdomain": "adams-blocks",
+	"keywords": [ "hero", "video", "youtube", "banner", "cover" ],
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "full", "wide" ],
+		"className": true
+	},
+	"attributes": {
+		"youtubeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"fallbackImageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"fallbackImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"fallbackImageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"overlayColor": {
+			"type": "string",
+			"default": "#000000"
+		},
+		"overlayOpacity": {
+			"type": "number",
+			"default": 40
+		},
+		"minHeight": {
+			"type": "string",
+			"default": "60vh"
+		},
+		"contentAlignVertical": {
+			"type": "string",
+			"default": "center"
+		},
+		"contentAlignHorizontal": {
+			"type": "string",
+			"default": "center"
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php"
+}

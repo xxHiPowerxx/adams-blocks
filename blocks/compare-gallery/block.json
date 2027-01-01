@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "adams/compare-gallery",
+	"version": "1.0.0",
+	"title": "Compare gallery",
+	"category": "media",
+	"icon": "images-alt2",
+	"description": "A heading and a set of thumbnails. Each thumbnail opens a lightbox with Compare, Before, After and Phone tabs, or a single picture for an added item.",
+	"textdomain": "adams-blocks",
+	"keywords": [ "gallery", "compare", "before", "after", "lightbox" ],
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": false,
+		"className": true
+	},
+	"attributes": {
+		"tier": { "type": "string", "enum": [ "featured", "grid", "added" ], "default": "featured" },
+		"heading": { "type": "string", "default": "Featured" },
+		"headingLevel": { "type": "number", "default": 2 },
+		"badgeLabel": { "type": "string", "default": "Before / After" }
+	},
+	"providesContext": { "adams/compareGalleryTier": "tier", "adams/compareGalleryBadge": "badgeLabel" },
+	"variations": [
+		{
+			"name": "featured",
+			"title": "Compare gallery: Featured (large tiles)",
+			"isDefault": true,
+			"attributes": { "tier": "featured", "heading": "Featured", "badgeLabel": "Before / After" },
+			"isActive": [ "tier" ]
+		},
+		{
+			"name": "grid",
+			"title": "Compare gallery: Grid (small tiles)",
+			"attributes": { "tier": "grid", "heading": "More pages", "badgeLabel": "Before / After" },
+			"isActive": [ "tier" ]
+		},
+		{
+			"name": "added",
+			"title": "Compare gallery: Added (no before)",
+			"attributes": { "tier": "added", "heading": "Added", "badgeLabel": "New" },
+			"isActive": [ "tier" ]
+		}
+	],
+	"style": "adams-compare-gallery",
+	"editorStyle": "adams-compare-gallery-editor",
+	"editorScript": "adams-compare-gallery-editor",
+	"viewScript": "adams-compare-gallery-view",
+	"render": "file:./render.php"
+}

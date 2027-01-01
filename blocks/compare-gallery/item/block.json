@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "adams/compare-gallery-item",
+	"version": "1.0.0",
+	"title": "Compare gallery item",
+	"category": "media",
+	"icon": "format-image",
+	"parent": [ "adams/compare-gallery" ],
+	"description": "One thumbnail and the pictures its lightbox shows.",
+	"textdomain": "adams-blocks",
+	"supports": { "html": false, "className": false, "reusable": false },
+	"usesContext": [ "adams/compareGalleryTier", "adams/compareGalleryBadge" ],
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"alt": { "type": "string", "default": "" },
+		"thumb": { "type": "object", "default": {} },
+		"full": { "type": "object", "default": {} },
+		"beforeCompare": { "type": "object", "default": {} },
+		"afterCompare": { "type": "object", "default": {} },
+		"beforeFull": { "type": "object", "default": {} },
+		"afterFull": { "type": "object", "default": {} },
+		"phoneBeforeCompare": { "type": "object", "default": {} },
+		"phoneAfterCompare": { "type": "object", "default": {} },
+		"phoneBeforeFull": { "type": "object", "default": {} },
+		"phoneAfterFull": { "type": "object", "default": {} }
+	},
+	"style": "adams-compare-gallery",
+	"viewScript": "adams-compare-gallery-view",
+	"render": "file:./render.php"
+}

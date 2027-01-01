@@ -1,0 +1,46 @@
+/**
+ * Adams Hero Video — Editor Styles
+ *
+ * Preview styles for the block editor canvas.
+ * Does NOT affect the frontend; that lives in public/css/hero-video.css.
+ *
+ * @package AdamsBlocks
+ */
+
+.adams-hero-video-editor {
+	position: relative;
+	overflow: hidden;
+	/* Dark fallback when no image is set */
+	background-color: #1a1a2e;
+	background-size: cover;
+	background-position: center center;
+
+	/* Overlay */
+	.adams-hero-video-editor__overlay {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	/* Badge */
+	.adams-hero-video-editor__badge {
+		position: absolute;
+		top: 0.75em;
+		left: 0.75em;
+		pointer-events: none;
+		/* Ensure badge is above InnerBlocks toolbar */
+		z-index: 10;
+	}
+
+	/* Content wrapper — give inner blocks room to breathe */
+	.adams-hero-video-editor__content {
+		position: relative;
+		width: 100%;
+		padding: 1.5em;
+
+		/* Make default text readable over dark/image backgrounds */
+		p, h1, h2, h3, h4, h5, h6 {
+			color: #ffffff;
+		}
+	}
+}
